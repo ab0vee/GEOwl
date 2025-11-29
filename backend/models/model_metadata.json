@@ -1,0 +1,51 @@
+{
+  "created_at": "2025-11-28T14:22:08.925173",
+  "n_samples": 50,
+  "n_features": 56,
+  "n_good": 27,
+  "n_bad": 23,
+  "accuracy": 0.5,
+  "training_time_sec": 0.109391,
+  "feature_importance": [
+    {
+      "feature": "link_count",
+      "importance": 0.12188179656744726
+    },
+    {
+      "feature": "external_links",
+      "importance": 0.09349892729729926
+    },
+    {
+      "feature": "char_count",
+      "importance": 0.0814380725867072
+    },
+    {
+      "feature": "h2_count",
+      "importance": 0.06436659577134454
+    },
+    {
+      "feature": "rich_snippets",
+      "importance": 0.06383337940154306
+    },
+    {
+      "feature": "content_depth_score",
+      "importance": 0.05637599518527967
+    },
+    {
+      "feature": "has_canonical",
+      "importance": 0.03879450097316586
+    },
+    {
+      "feature": "link_density",
+      "importance": 0.038541118639477505
+    },
+    {
+      "feature": "avg_word_length",
+      "importance": 0.038059581251015426
+    },
+    {
+      "feature": "word_count",
+      "importance": 0.03775399497925715
+    }
+  ]
+}

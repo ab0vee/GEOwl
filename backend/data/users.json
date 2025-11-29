@@ -1,0 +1,32 @@
+{
+  "users": [
+    {
+      "id": "XfdYxeW5s7c_57CRJCYS6w",
+      "email": "korpusov32@mail.ru",
+      "password_hash": "f201ee0e0fa9ce509b2c9d186f99fd8f9f1196a5fb494f4bf5b9a5e9edd140ed",
+      "api_key": "geowl_GeOMpC8fSh-C0eW3hBTL444jZk_9GPPkvEjt2bupQsQ",
+      "subscription_plan": "free",
+      "tokens": 9,
+      "tokens_used_this_month": 1,
+      "subscription_start": "2025-11-29T00:46:43.554228",
+      "subscription_end": "2025-12-29T00:46:43.554250",
+      "created_at": "2025-11-29T00:46:43.554271",
+      "last_login": "2025-11-29T00:52:38.291697",
+      "total_analyses": 1
+    },
+    {
+      "id": "-e5MksE6SoT_pKupbEsIGQ",
+      "email": "tfyugjin@mail.ru",
+      "password_hash": "f84b7dbf956ab42ff8393e39f92db8a14a4b556318f4843f0a027d9b6277b352",
+      "api_key": "geowl_T5QOV6WrQN2GZnXScZk2pCkrW3i8vfEYRWrX5WJxwsI",
+      "subscription_plan": "enterprise",
+      "tokens": 5000,
+      "tokens_used_this_month": 0,
+      "subscription_start": "2025-11-29T00:51:57.773913",
+      "subscription_end": "2025-12-29T00:51:57.773924",
+      "created_at": "2025-11-29T00:51:57.773933",
+      "last_login": null,
+      "total_analyses": 0
+    }
+  ]
+}

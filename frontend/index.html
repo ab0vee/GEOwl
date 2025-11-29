@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GEOwl - Анализ оптимизации сайта для генеративных AI (GEO)</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <img src="assets/owl.png" alt="GEOwl" class="nav-logo">
+                <span>GEO<span class="brand-highlight">wl</span></span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link">Главная</a></li>
+                <li><a href="#analyzer" class="nav-link">Анализатор</a></li>
+            </ul>
+            <button id="themeToggle" class="theme-toggle" aria-label="Переключить тему">
+                <span class="theme-icon">🌙</span>
+            </button>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="hero-title">Проверьте <span class="highlight">GEO</span> и LLM-готовность сайта</h1>
+                <p class="hero-subtitle">Мгновенный анализ Generative Engine Optimization (GEO) — оптимизация контента для генеративных AI: ChatGPT, Claude, Gemini и других LLM-систем.</p>
+                <div class="hero-buttons">
+                    <a href="#analyzer" class="btn btn-primary">Начать проверку</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="assets/owl.png" alt="GEOwl" class="owl-main">
+                <div class="floating-element element-1">🌍</div>
+                <div class="floating-element element-3">🎯</div>
+            </div>
+        </div>
+        <div class="hero-scroll">
+            <span>Прокрутите вниз</span>
+            <div class="scroll-arrow"></div>
+        </div>
+    </section>
+
+    <!-- Analyzer Section -->
+    <section id="analyzer" class="analyzer">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Анализатор GEO и LLM-готовности</h2>
+            </div>
+            
+            <div class="analyzer-wrapper">
+                <div class="analyzer-form-container">
+                    <form id="analyzerForm" class="analyzer-form">
+                        <div class="form-group-analyzer">
+                            <label for="siteUrl" class="form-label">URL сайта для анализа</label>
+                            <div class="input-wrapper">
+                                <span class="input-icon">🌐</span>
+                                <input 
+                                    type="url" 
+                                    id="siteUrl" 
+                                    class="form-input-analyzer" 
+                                    placeholder="https://example.com"
+                                    required
+                                >
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-analyze">
+                            <span class="btn-text">Анализировать сайт</span>
+                            <span class="btn-icon">🔍</span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Loading Animation -->
+                <div id="loadingAnimation" class="loading-container" style="display: none;">
+                    <div class="loading-owl">
+                        <img src="assets/anim_sov.webp" alt="Analyzing..." class="loading-owl-image" id="loadingOwlImage">
+                    </div>
+                    <h3>Анализируем ваш сайт...</h3>
+                    <div class="loading-bar">
+                        <div class="loading-progress" id="loadingProgress"></div>
+                    </div>
+                    <p id="loadingText">Проверка мета-тегов...</p>
+                    <p id="loadingCountdown" class="loading-countdown"><span id="countdownText">⏱️ Примерное время до завершения: <span id="countdownValue">25</span> сек</span></p>
+                </div>
+
+                <!-- Error Container -->
+                <div id="errorContainer" class="error-container" style="display: none;">
+                    <div class="error-icon">⚠️</div>
+                    <h3>Сайт недоступен</h3>
+                    <p id="errorMessage" class="error-message"></p>
+                    <button id="closeError" class="btn-close">✕</button>
+                    <button id="newAnalysisError" class="btn btn-primary btn-block">Попробовать другой сайт</button>
+                </div>
+
+                <!-- Results Section -->
+                <div id="resultsContainer" class="results-container" style="display: none;">
+                    
+                    <!-- Общий итог (большой блок) -->
+                    <div class="overall-result" id="overallResult">
+                        <div class="overall-score-circle" id="overallScoreCircle">
+                            <div class="score-value" id="overallScoreValue">0</div>
+                            <div class="score-label">из 100</div>
+                        </div>
+                        <div class="overall-info">
+                            <h3 id="overallTitle">Анализ завершен</h3>
+                            <p id="overallDescription">Оценка GEO-оптимизации</p>
+                            <div class="ml-badge" id="mlBadge"></div>
+                        </div>
+                    </div>
+
+                    <!-- Категории параметров -->
+                    <div class="categories-section">
+                        <h3 class="categories-title">Детализация по категориям</h3>
+                        <div class="categories-grid" id="categoriesGrid">
+                            <!-- Категории будут добавлены через JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Recommendations -->
+                    <div class="recommendations">
+                        <h4>📋 Рекомендации по улучшению</h4>
+                        <ul id="recommendationsList" class="recommendations-list"></ul>
+                    </div>
+                    <button id="closeResults" class="btn-close">✕</button>
+                    <button id="newAnalysis" class="btn btn-secondary btn-block">Проверить другой сайт</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-brand">
+                        <img src="assets/owl.png" alt="GEOwl" class="footer-logo">
+                        <h3>GEOwl</h3>
+                    </div>
+                    <p>Мудрый анализ Generative Engine Optimization для вашего успеха в эпоху AI</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Быстрые ссылки</h4>
+                    <ul class="footer-links">
+                        <li><a href="#home">Главная</a></li>
+                        <li><a href="#analyzer">Анализатор</a></li>
+                    </ul>
+                </div>
+                
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 GEOwl. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
